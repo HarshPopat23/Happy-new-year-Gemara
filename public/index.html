@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gemara 2027 · A wish from Harsh Popat</title>
+    <meta
+      name="description"
+      content="A New Year wish from Harsh Popat to the Gemara community. Explore seven layers, celebrate contributors and make a 2027 card."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="hero" id="home">
+      <header>
+        <a href="#home" class="brand"
+          ><svg viewBox="0 0 36 36" aria-hidden="true">
+            <path
+              d="M2 12 10 4H26L34 12 18 32ZM2 12H34M10 4 13 12 18 32 23 12 26 4M13 12 18 4 23 12"
+            /></svg
+          >Gemara</a
+        >
+        <nav>
+          <a href="#journey">Seven layers</a><a href="#community">Community</a
+          ><a href="#card">Make a card</a>
+        </nav>
+        <div class="tools">
+          <button
+            class="round"
+            id="sound"
+            aria-label="Enable celebration sounds"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9H7L12 5V19L7 15H3Z" />
+              <path id="waves" d="M16 10L21 15M21 10L16 15" />
+            </svg></button
+          ><button
+            class="round"
+            id="motion"
+            aria-label="Pause animations"
+          ></button>
+        </div>
+      </header>
+      <div class="center">
+        <div class="eyebrow">To the Gemara community</div>
+        <h1>Happy New Year</h1>
+        <div class="year">2027</div>
+        <button class="cta" id="openWish">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="16" rx="3" />
+            <path d="m3 6 9 7 9-7" /></svg
+          >Open your wish
+        </button>
+        <div class="signature">From Harsh Popat</div>
+      </div>
+      <a href="#journey" class="down"><span class="mouse"></span>Explore</a>
+    </div>
+    <main>
+      <section id="journey">
+        <div class="eyebrow">The Gemara model</div>
+        <h2>Seven layers, one bridge</h2>
+        <p>
+          Imagine three towns sharing a bridge. How do they go from a promise to
+          keep people safe to proof that the promise holds? Explore the layers
+          of Gemara through this example.
+        </p>
+        <div id="tabs" class="tabs"></div>
+        <article aria-live="polite" id="story"></article>
+        <details>
+          <summary>How do the towns compare their rulebooks?</summary>
+          <p>
+            One town requires rails 1.2 metres high. Another requires the same
+            height and a maximum gap of 10 centimetres. The second rule covers
+            more, so it <strong>subsumes</strong> the first. A mapping describes
+            that relationship. Inspectors still need evidence from the bridge.
+          </p>
+          <p>
+            <a href="https://heyzine.com/flip-book/5c01c11a0c.html"
+              >Read One Rule, Three Rulebooks</a
+            >
+            ·
+            <a href="https://gemara.openssf.org/model/04-the-model"
+              >Explore the official model</a
+            >
+          </p>
+        </details>
+      </section>
+      <section class="thanks" id="community">
+        <div>
+          <div class="eyebrow">Community notes</div>
+          <h2>To the people behind Gemara</h2>
+          <p>
+            What I love about open source is that anyone can follow a decision
+            from a question in an issue to a change in the docs. The next person
+            who gets stuck can pick up where we left off.
+          </p>
+          <details>
+            <summary>Explore the ecosystem</summary>
+            <p>
+              Gemara gives tools a shared way to describe controls and
+              evaluation results.
+              <a href="https://github.com/privateerproj/pvtr">Privateer</a> puts
+              that idea to work by running checks through plugins. Explore the
+              <a href="https://github.com/gemaraproj/go-gemara">Go</a>,
+              <a href="https://github.com/gemaraproj/gemara-python">Python</a>
+              and
+              <a href="https://github.com/gemaraproj/gemara-react">React</a>
+              projects.
+            </p>
+          </details>
+        </div>
+        <div class="note">
+          <div aria-live="polite" id="letter"></div>
+          <div class="line">
+            <i>With thanks, Harsh</i
+            ><button class="minor" id="next">Next note</button>
+          </div>
+        </div>
+      </section>
+      <section id="card">
+        <div class="eyebrow">Pass it on</div>
+        <h2>Send a little light</h2>
+        <p>Make a New Year card for someone who helped you this year.</p>
+        <form id="personal">
+          <input
+            aria-label="Recipient’s name"
+            placeholder="Their name"
+            required
+            maxlength="28"
+          /><button class="cta">Preview card</button>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <span
+        >A community greeting by
+        <a href="https://harshpopat.vercel.app/">Harsh Popat</a></span
+      >
+      <div>
+        <a href="https://gemara.openssf.org/">Gemara</a
+        ><a href="https://github.com/gemaraproj/gemara">GitHub</a
+        ><button id="replay">Replay wish</button>
+      </div>
+    </footer>
+    <dialog id="wish" aria-labelledby="greeting">
+      <button class="round" aria-label="Close" id="closeWish">×</button>
+      <div class="eyebrow">A wish for 2027</div>
+      <h2 id="greeting"></h2>
+      <p id="message"></p>
+      <div class="signature" id="from"></div>
+      <div class="line">
+        <button class="cta" id="download">Save card</button
+        ><button class="minor" id="share">Share wish</button>
+      </div>
+      <p role="status" id="status"></p>
+    </dialog>
+    <script src="celebrate.js"></script>
+  </body>
+</html>
