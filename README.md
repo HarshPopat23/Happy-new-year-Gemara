@@ -17,4 +17,4 @@ Import this repository using the **Other** framework preset. Keep the repository
 - Edit the bridge walkthrough, notes, greeting text, animations and card export in `public/celebrate.js`.
 - Keep `public/night.webp` alongside the page for the background and exported cards.
 
-The browser renders cards locally. Names are never sent to a server by the page. Sound is opt-in.
+The browser renders cards locally. Names are never sent to a server by the page. Sound is enabled by default and begins on the first user click, subject to browser audio restrictions. Visitors can mute it using the speaker button.

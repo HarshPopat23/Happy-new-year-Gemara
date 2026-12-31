@@ -83,7 +83,7 @@ $("next").onclick = () => {
 };
 let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches,
   ctx,
-  enabled = false;
+  enabled = true;
 const sky = $("sky"),
   c = sky.getContext("2d"),
   rand = Math.random;
@@ -176,21 +176,31 @@ $("motion").onclick = () => {
   motion();
   if (!stopped) requestAnimationFrame(paint);
 };
-function chime() {
+async function chime() {
   if (!enabled) return;
-  let o = ctx.createOscillator(),
-    g = ctx.createGain(),
-    now = ctx.currentTime;
-  o.frequency.value = 850 + rand() * 350;
-  g.gain.setValueAtTime(0.055, now);
-  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
-  o.connect(g).connect(ctx.destination);
-  o.start();
-  o.stop(now + 0.8);
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+
+  // Browsers may suspend audio until a real user interaction.
+  try {
+    ctx ??= new Audio();
+    if (ctx.state !== "running") await ctx.resume();
+    if (!enabled || ctx.state !== "running") return;
+
+    let o = ctx.createOscillator(),
+      g = ctx.createGain(),
+      now = ctx.currentTime;
+    o.frequency.value = 850 + rand() * 350;
+    g.gain.setValueAtTime(0.055, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+    o.connect(g).connect(ctx.destination);
+    o.start();
+    o.stop(now + 0.8);
+  } catch {
+    // Audio is optional; a blocked context must not interrupt the celebration.
+  }
 }
 $("sound").onclick = () => {
-  ctx ??= new AudioContext();
-  ctx.resume();
   enabled = !enabled;
   $("waves").setAttribute(
     "d",
@@ -203,7 +213,7 @@ $("sound").onclick = () => {
 };
 document.addEventListener("click", (e) => {
   if (e.detail) burst(e.clientX, e.clientY);
-  chime();
+  if (e.isTrusted) chime();
 });
 function celebrate() {
   for (let i = 0; i < 9; i++)
