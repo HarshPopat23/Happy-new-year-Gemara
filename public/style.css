@@ -187,40 +187,6 @@ h1 {
   color: #fff5e5;
   text-shadow: 0 1px 5px #16072d;
 }
-.down {
-  position: absolute;
-  bottom: 22px;
-  display: grid;
-  justify-items: center;
-  gap: 7px;
-  text-decoration: none;
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 5px #000;
-}
-.mouse {
-  border: 1px solid;
-  width: 18px;
-  height: 28px;
-  border-radius: 10px;
-}
-.mouse:before {
-  content: "";
-  display: block;
-  width: 3px;
-  height: 6px;
-  border-radius: 6px;
-  background: white;
-  margin: 5px auto;
-  animation: move 2s infinite;
-}
-@keyframes move {
-  65% {
-    transform: translateY(9px);
-    opacity: 0.2;
-  }
-}
 canvas {
   position: fixed;
   inset: 0;
